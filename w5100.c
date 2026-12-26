@@ -1044,11 +1044,11 @@ void w_init()
 void w_exit()
 {
 }
-unsigned int w_read()
+unsigned int w_read(int port)
 {
 	return(0);
 }
-void w_write()
+void w_write(int port, int val)
 {
 }
 #endif
