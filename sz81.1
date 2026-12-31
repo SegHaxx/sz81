@@ -1,0 +1,59 @@
+.TH SZ81 1 "December 2026" "sz81 2.3.12" "User Commands"
+.SH NAME
+sz81 \- Sinclair ZX80 and ZX81 emulator
+.SH SYNOPSIS
+.B sz81
+[\fB\-bfhnBENLSRW\fR]
+[\fB\-XRESxYRES\fR]
+[\fIfilename.{o|p|80|81}\fR]
+.SH DESCRIPTION
+.B sz81
+is a Sinclair ZX80 and ZX81 emulator based upon Russell Marks's z81,
+using SDL for graphics, sound, and input.
+.SH OPTIONS
+.TP
+.B \-b
+Use a big screen for display.
+.TP
+.B \-f
+Run the program fullscreen.
+.TP
+.B \-h
+Display usage help and exit.
+.TP
+.BI \-B addr
+Beginning of region to disassemble.
+.TP
+.BI \-E addr
+End of region to disassemble.
+.TP
+.B \-N
+Do not autorun (NXTLIN=0).
+.TP
+.B \-L
+Disable LOAD hook.
+.TP
+.B \-S
+Disable SAVE hook.
+.TP
+.B \-R
+Enable reading from shared memory.
+.TP
+.B \-W
+Enable writing to shared memory.
+.TP
+.BI \- XRES x YRES
+Set screen resolution, e.g. \fB\-800x600\fR.
+.SH FILES
+.TP
+.I /usr/share/sz81/
+ROM images, font bitmaps, and emulator resource files.
+.TP
+.I /usr/share/sz81/games-etc/
+Optional bundled ZX80/ZX81 software (provided by the \fBsz81-games\fR package).
+.SH AUTHORS
+z81 2.1 \(co 1994\-2004 Ian Collier and Russell Marks.
+.br
+sz81 2.3.12 (unofficial, see NEWS) \(co 2007\-2011 Thunor and Chris Young.
+.SH LICENSE
+GNU General Public License version 2 or later (GPL\-2.0\-or\-later).

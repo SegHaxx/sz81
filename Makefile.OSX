@@ -39,16 +39,20 @@ SDL_CONFIG?=sdl-config
 CFLAGS?=-O3
 CFLAGS+=-Wall -Wno-unused-result `$(SDL_CONFIG) --cflags` -DVERSION=\"$(VERSION)\" -DENABLE_EMULATION_SPEED_ADJUST \
 	-DPACKAGE_DATA_DIR=\"$(PACKAGE_DATA_DIR)\" $(SOUNDDEF) -DSZ81 -D_DZ80_EXCLUDE_SCRIPT
-CFLAGS+=-mmacosx-version-min=10.6 -arch i386 -arch x86_64
+CFLAGS+=-mmacosx-version-min=11.1
+CFLAGS+=-I$$(brew --prefix)/include
 #CFLAGS+=-DUDG_CHAR16
 # -DZXMORE
 # -DZXMROML=0xF8 -DZXMRAML=0x13
 
 LINK=$(CC)
 #LDFLAGS=
-LDFLAGS=-mmacosx-version-min=10.6 -arch i386 -arch x86_64
+#LDFLAGS=-mmacosx-version-min=10.6 -arch i386 -arch x86_64
+LDFLAGS=-mmacosx-version-min=11.1
 #LIBS=`$(SDL_CONFIG) --libs` -Lsndrender -lsndrender -lrt
-LIBS=-L/opt/local/lib -lSDLmain -Wl,-framework,AppKit -Wl,-framework,SDL -Wl,-framework,Cocoa -Lsndrender -lsndrender
+#LIBS=-L/opt/local/lib -lSDLmain -Wl,-framework,AppKit -Wl,-framework,SDL -Wl,-framework,Cocoa -Lsndrender -lsndrender
+#LIBS=-L/opt/homebrew/lib -lSDLmain -Wl,-framework,AppKit -Wl,-framework,SDL -Wl,-framework,Cocoa -Lsndrender -lsndrender
+LIBS=$(shell sdl-config --libs) -Wl,-framework,AppKit -Wl,-framework,Cocoa -Lsndrender -lsndrender
 
 # You won't need to alter anything below
 all: $(SOURCES) $(TARGET)
